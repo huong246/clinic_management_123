@@ -66,9 +66,7 @@ public class PatientInfoController {
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-    @FXML private Hyperlink patientInfo;
-    private final AppointmentService appointmentService = new AppointmentServiceImpl();
-    @FXML
+         @FXML
     public void initialize() {
         setupPatientTableColumns();
         setupRowClickListener();

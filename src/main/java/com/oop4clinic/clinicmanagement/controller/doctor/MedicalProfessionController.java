@@ -44,24 +44,20 @@ public class MedicalProfessionController {
 
     @FXML private Pane mainContentPane;
 
-    @FXML private Hyperlink appointmentsLink;
-    @FXML private Hyperlink MedicalRecordInfo;
     @FXML private Hyperlink myProfileLink;
 
 
     @FXML private DatePicker datePicker;
-    @FXML private Button showDateButton;
-    @FXML private Button showAllButton;
+
     @FXML private TextField searchAppointmentField;
-    @FXML private Button searchAppointmentButton;
-    @FXML private Button examineButton;
+
 
     @FXML private TableView<AppointmentDTO> appointmentsTable;
     @FXML private TableColumn<AppointmentDTO, String> colTime;
     @FXML private TableColumn<AppointmentDTO, String> colPatientName;
     @FXML private TableColumn<AppointmentDTO, String> colStatus;
     @FXML private TableColumn<AppointmentDTO, String> colReason;
-    @FXML private Hyperlink patientInfo;
+
     @FXML
     private Button btnLogout;
     private final AppointmentService appointmentService = new AppointmentServiceImpl();
