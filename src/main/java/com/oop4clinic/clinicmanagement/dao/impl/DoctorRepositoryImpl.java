@@ -78,12 +78,10 @@ public class DoctorRepositoryImpl implements DoctorRepository {
         managed.setStatus(doctor.getStatus());
         managed.setNotes(doctor.getNotes());
 
-        // Department phải là entity managed; Service nên nạp trước và set vào doctor
         if (doctor.getDepartment() != null) {
             managed.setDepartment(doctor.getDepartment());
         }
 
-        // managed đã ở persistence context; merge() không bắt buộc, nhưng ok nếu muốn trả về đồng nhất
         return em.merge(managed);
     }
 

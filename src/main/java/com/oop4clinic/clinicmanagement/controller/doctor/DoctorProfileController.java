@@ -8,6 +8,7 @@ import com.oop4clinic.clinicmanagement.service.DepartmentService;
 import com.oop4clinic.clinicmanagement.service.DoctorService;
 import com.oop4clinic.clinicmanagement.service.impl.DepartmentServiceImpl;
 import com.oop4clinic.clinicmanagement.service.impl.DoctorServiceImpl;
+import com.oop4clinic.clinicmanagement.util.SessionManager;
 import com.oop4clinic.clinicmanagement.util.ValidationUtils;
 import javafx.collections.FXCollections;
 
@@ -40,6 +41,7 @@ public class DoctorProfileController {
     @FXML private TextArea txtAddress;
     @FXML private TextArea txtNotes;
     @FXML private Button btnSave;
+
     private User loggedInDoctor;
     private DoctorDTO currentDoctorDTO;
 
@@ -68,11 +70,12 @@ public class DoctorProfileController {
 
     private void loadDoctorProfile() {
         try {
-            this.currentDoctorDTO = doctorService.findById(loggedInDoctor.getId());
+            int doctorIdToLoad = loggedInDoctor.getId();
+            this.currentDoctorDTO = doctorService.findById(doctorIdToLoad);
             if (this.currentDoctorDTO != null) {
                 fillFormFrom(this.currentDoctorDTO);
             } else {
-                warn("Không tìm thấy hồ sơ bác sĩ với ID: " + loggedInDoctor.getId());
+                warn("Không tìm thấy hồ sơ bác sĩ với ID: " + doctorIdToLoad);
                 btnSave.setDisable(true);
             }
         } catch (Exception e) {

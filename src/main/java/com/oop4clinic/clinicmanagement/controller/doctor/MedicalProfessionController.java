@@ -80,8 +80,6 @@ public class MedicalProfessionController {
         setupAppointmentRowClickListener();
         loadAppointmentsForDate(LocalDate.now());
 
-
-        // this.originalChildren = mainContentPane.getChildren().toArray(new Node[0]);
     }
 
     private void setupTableColumns() {
@@ -157,7 +155,7 @@ public class MedicalProfessionController {
 
             List<AppointmentDTO> allAppointments = appointmentService.getAllAppointmentsForDoctor(doctorId );
             currentAppointmentList.setAll(allAppointments);
-           // datePicker.setDisable(true);
+
             searchAppointmentField.clear();
         } catch (Exception e) {
             System.err.println("Error loading all appointments: " + e.getMessage());
@@ -180,10 +178,6 @@ public class MedicalProfessionController {
 
         appointmentsTable.setItems(filteredList);
     }
-
-
-
-
 
     @FXML
     public void handleShowPatientInfo(ActionEvent event) {
